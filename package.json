@@ -1,0 +1,9 @@
+{
+  "name": "caletaza",
+  "version": "2.0.0",
+  "description": "CaletaZA - Ecosistema B2B Offline-First y Trazabilidad Pesquera",
+  "scripts": {
+    "build": "cd client && npm run build",
+    "start": "node server/index.js"
+  }
+}

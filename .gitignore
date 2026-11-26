@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+client/dist/
+
+# Environment & Local Database
+.env
+server/.env
+server/*.db
+server/*.db-journal
+
+# Local Specification Docs (excluded from repo)
+SODES.md
+especificaciones__caletaza.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
