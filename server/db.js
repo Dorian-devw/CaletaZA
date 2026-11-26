@@ -138,12 +138,20 @@ function seedInitialData() {
     insertUser.run('usr-admin-01', 'admin@caletaza.pe', 'admin2026', 'Frank Sinca', 'ROLE_ADMIN', 'Administrador CaletaZA', null);
   }
 
+  const PUCUSANA = '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d';
+  const CHORRILLOS = 'c7d8e9f0-1a2b-4c3d-8e9f-0a1b2c3d4e5f';
+
+  // 1. Caletas (deben existir antes que embarcaciones por la Foreign Key)
+  const insertCaleta = db.prepare(
+    'INSERT OR IGNORE INTO caletas (id, nombre, distrito, lat, lng, estado_operativo) VALUES (?, ?, ?, ?, ?, ?)'
+  );
+  insertCaleta.run(PUCUSANA, 'DPA Pucusana', 'Pucusana', -12.4819, -76.7986, 1);
+  insertCaleta.run(CHORRILLOS, 'DPA Chorrillos', 'Chorrillos', -12.1656, -77.0308, 1);
+
   // 2. Embarcaciones Artesanales (14 embarcaciones entre DPA Pucusana y DPA Chorrillos)
   const insertEmb = db.prepare(
     'INSERT OR IGNORE INTO embarcaciones (id, matricula, nombre, caleta_base_id, patron_nombre, telefono_liquidacion, verificada_produce) VALUES (?, ?, ?, ?, ?, ?, ?)'
   );
-  const PUCUSANA = '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d';
-  const CHORRILLOS = 'c7d8e9f0-1a2b-4c3d-8e9f-0a1b2c3d4e5f';
 
   const vessels = [
     ['emb-01', 'CO-45892-BM', 'E/P San Pedro II', PUCUSANA, 'Juan Carlos Quispe', '987654321', 1],
@@ -166,17 +174,8 @@ function seedInitialData() {
     insertEmb.run(...v);
   }
 
-  const caletaCount = db.prepare('SELECT COUNT(*) as c FROM caletas').get().c;
-  if (caletaCount > 0) return;
-
-  // 1. Caletas
-  const insertCaleta = db.prepare(
-    'INSERT INTO caletas (id, nombre, distrito, lat, lng, estado_operativo) VALUES (?, ?, ?, ?, ?, ?)'
-  );
-  insertCaleta.run('9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d', 'DPA Pucusana', 'Pucusana', -12.4819, -76.7986, 1);
-  insertCaleta.run('c7d8e9f0-1a2b-4c3d-8e9f-0a1b2c3d4e5f', 'DPA Chorrillos', 'Chorrillos', -12.1656, -77.0308, 1);
-
-  // 2. Embarcaciones ya insertadas arriba con INSERT OR IGNORE
+  const especiesCount = db.prepare('SELECT COUNT(*) as c FROM especies_normativa').get().c;
+  if (especiesCount > 0) return;
 
   // 3. Especies Normativa PRODUCE
   const insertEsp = db.prepare(
